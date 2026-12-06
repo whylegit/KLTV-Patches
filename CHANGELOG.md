@@ -1,3 +1,9 @@
+## [1.1.3](https://github.com/whylegit/KLTV-Patches/compare/v1.1.2...v1.1.3) (2026-12-06)
+
+### 🐛 Bug Fixes
+
+* remove fetchContent instruction cleanly before adding setVisibility ([3f06634](https://github.com/whylegit/KLTV-Patches/commit/3f0663402d49c0e38e8f002d3f3bf64db5fe20d9))
+
 ## [1.1.2](https://github.com/whylegit/KLTV-Patches/compare/v1.1.1...v1.1.2) (2026-12-06)
 
 ### 🐛 Bug Fixes
