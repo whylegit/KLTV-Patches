@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/whylegit/KLTV-Patches/compare/v1.0.0...v1.0.1) (2026-12-06)
+
+### 🐛 Bug Fixes
+
+* update patch bundle metadata and author name ([0bb3e62](https://github.com/whylegit/KLTV-Patches/commit/0bb3e62775a91f1f3ce2c50b04d9f90fa1030b75))
+
 ## 1.0.0 (2026-12-06)
 
 ### ✨ New Features
