@@ -1,0 +1,11 @@
+## 1.0.0 (2026-12-06)
+
+### ✨ New Features
+
+* add remove ads patch for KLTV Weather ([e7faf88](https://github.com/whylegit/KLTV-Patches/commit/e7faf88e683b17c5dd45aa416a8b88abd21ace0e))
+* add remove ads patch for KLTV Weather ([717de38](https://github.com/whylegit/KLTV-Patches/commit/717de38225aced7f8d933bb1adf3354c75e436ea))
+
+### 🐛 Bug Fixes
+
+* declare package compatibility for KLTV Weather ([6b4514a](https://github.com/whylegit/KLTV-Patches/commit/6b4514a1106ab61ac2dad2c1214eb3606a906bd4))
+* provide app name and packageName in Compatibility ([bab5eef](https://github.com/whylegit/KLTV-Patches/commit/bab5eeffb723b12e51e3bc74840e64ee037ad348))
