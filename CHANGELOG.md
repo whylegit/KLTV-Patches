@@ -1,3 +1,9 @@
+## [1.1.2](https://github.com/whylegit/KLTV-Patches/compare/v1.1.1...v1.1.2) (2026-12-06)
+
+### 🐛 Bug Fixes
+
+* add explicit return-object to BaseTaboolaClassicUnitProvider ([d3cd1ba](https://github.com/whylegit/KLTV-Patches/commit/d3cd1baae08dcce5a82a0d3507c9f930268a882d))
+
 ## [1.1.1](https://github.com/whylegit/KLTV-Patches/compare/v1.1.0...v1.1.1) (2026-12-06)
 
 ### 🐛 Bug Fixes
