@@ -1,3 +1,9 @@
+## [1.1.1](https://github.com/whylegit/KLTV-Patches/compare/v1.1.0...v1.1.1) (2026-12-06)
+
+### 🐛 Bug Fixes
+
+* prevent CardAd VerifyError and disable Taboola fetchContent ([8ce66b8](https://github.com/whylegit/KLTV-Patches/commit/8ce66b8577d1a999bd6ac21b14b5af65514a1753))
+
 ## [1.1.0](https://github.com/whylegit/KLTV-Patches/compare/v1.0.1...v1.1.0) (2026-12-06)
 
 ### ✨ New Features
