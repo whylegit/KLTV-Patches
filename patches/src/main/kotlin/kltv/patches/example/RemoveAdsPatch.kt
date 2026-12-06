@@ -1,8 +1,12 @@
 package kltv.patches.example
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstructions
 import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.bytecodePatch
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 internal val kltvCompatibility = Compatibility(
     name = "KLTV Weather",
@@ -12,7 +16,7 @@ internal val kltvCompatibility = Compatibility(
 @Suppress("unused")
 val removeAdsPatch = bytecodePatch(
     name = "Remove ads",
-    description = "Disables all ad providers, top tab banners, and scrollable sponsored cards in KLTV Weather."
+    description = "Disables ad providers, sponsored cards, and Taboola units in KLTV Weather."
 ) {
     compatibleWith(kltvCompatibility)
 
@@ -25,22 +29,36 @@ val removeAdsPatch = bytecodePatch(
             """
         )
 
-        // 2. Make AdProviderBuilder.build() return null for all banners & cards
-        adProviderBuilderFingerprint.method.addInstructions(
-            0,
-            """
-            const/4 v0, 0x0
-            return-object v0
-            """
-        )
-
-        // 3. Hide CardAd (View.GONE = 0x8) and exit pickAd() immediately
+        // 2. Exit CardAd.pickAd() immediately
         cardAdPickAdFingerprint.method.addInstructions(
             0,
             """
-            const/16 v0, 0x8
-            invoke-virtual {p0, v0}, Landroid/view/View;->setVisibility(I)V
             return-void
+            """
+        )
+
+        // 3. Mark CardAd as never viewable
+        cardAdIsViewableFingerprint.method.addInstructions(
+            0,
+            """
+            const/4 v0, 0x0
+            return v0
+            """
+        )
+
+        // 4. Replace tBLClassicUnitBuild.fetchContent() with setVisibility(View.GONE)
+        val taboolaMethod = taboolaGetUnitFingerprint.method
+        val fetchIndex = taboolaMethod.implementation!!.instructions.indexOfFirst { instruction ->
+            (instruction as? com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction)
+                ?.reference
+                ?.let { it is MethodReference && it.name == "fetchContent" } == true
+        }
+        val unitRegister = (taboolaMethod.getInstruction(fetchIndex) as FiveRegisterInstruction).registerC
+        taboolaMethod.replaceInstructions(
+            fetchIndex,
+            """
+            const/16 v0, 0x8
+            invoke-virtual {v$unitRegister, v0}, Landroid/view/View;->setVisibility(I)V
             """
         )
     }

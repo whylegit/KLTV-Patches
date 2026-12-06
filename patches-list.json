@@ -4,7 +4,7 @@
   "patches": [
     {
       "name": "Remove ads",
-      "description": "Disables all ad providers, top tab banners, and scrollable sponsored cards in KLTV Weather.",
+      "description": "Disables ad providers, sponsored cards, and Taboola units in KLTV Weather.",
       "default": true,
       "category": null,
       "compatiblePackages": [
