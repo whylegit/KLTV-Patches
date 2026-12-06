@@ -1,10 +1,10 @@
-# 👋🧩 Morphe Patches template
+# 👋🧩 Whylegit's Morphe Patches
 
-Template repository for Morphe Patches.
+Whylegit's repository for Morphe Patches.
 
 ## ❓ About
 
-Patches for apps I like.
+Patches for KLTV Weather App
 
 <!-- TODO: Update this about section with a brief introduction/summary about this repo and what it offers. -->
 
