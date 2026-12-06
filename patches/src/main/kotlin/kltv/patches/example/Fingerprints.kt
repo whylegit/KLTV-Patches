@@ -12,3 +12,22 @@ internal val adProviderActivateFingerprint = fingerprint {
                 method.name == "activate"
     }
 }
+
+internal val adProviderBuilderFingerprint = fingerprint {
+    accessFlags(AccessFlags.PUBLIC, AccessFlags.STATIC)
+    returns("Lcom/wsi/android/framework/app/advertising/AdViewController\$AdProvider;")
+    custom { method, classDef ->
+        classDef.type == "Lcom/wsi/android/framework/app/advertising/AdProviderBuilder;" &&
+                method.name == "build"
+    }
+}
+
+internal val cardAdPickAdFingerprint = fingerprint {
+    accessFlags(AccessFlags.PRIVATE)
+    returns("V")
+    parameters()
+    custom { method, classDef ->
+        classDef.type == "Lcom/wsi/android/framework/app/ui/widget/cards/CardAd;" &&
+                method.name == "pickAd"
+    }
+}

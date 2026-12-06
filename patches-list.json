@@ -4,7 +4,7 @@
   "patches": [
     {
       "name": "Remove ads",
-      "description": "Disables Amazon, DoubleClick, Generic, and Sponsor ad providers in KLTV Weather.",
+      "description": "Disables all ad providers, top tab banners, and scrollable sponsored cards in KLTV Weather.",
       "default": true,
       "category": null,
       "compatiblePackages": [
