@@ -2,10 +2,11 @@ package kltv.patches.example
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.bytecodePatch
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 internal val kltvCompatibility = Compatibility(
@@ -46,20 +47,20 @@ val removeAdsPatch = bytecodePatch(
             """
         )
 
-        // 4. Replace tBLClassicUnitBuild.fetchContent() with setVisibility(View.GONE) and return the unit
+        // 4. Remove fetchContent() and hide the Taboola view while keeping original return-object
         val taboolaMethod = taboolaGetUnitFingerprint.method
         val fetchIndex = taboolaMethod.implementation!!.instructions.indexOfFirst { instruction ->
-            (instruction as? com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction)
+            (instruction as? ReferenceInstruction)
                 ?.reference
                 ?.let { it is MethodReference && it.name == "fetchContent" } == true
         }
         val unitRegister = (taboolaMethod.getInstruction(fetchIndex) as FiveRegisterInstruction).registerC
-        taboolaMethod.replaceInstructions(
+        taboolaMethod.removeInstruction(fetchIndex)
+        taboolaMethod.addInstructions(
             fetchIndex,
             """
             const/16 v0, 0x8
             invoke-virtual {v$unitRegister, v0}, Landroid/view/View;->setVisibility(I)V
-            return-object v$unitRegister
             """
         )
     }
