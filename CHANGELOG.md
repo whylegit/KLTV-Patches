@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/whylegit/KLTV-Patches/compare/v1.0.1...v1.1.0) (2026-12-06)
+
+### ✨ New Features
+
+* block AdProviderBuilder and hide sponsored CardAd widgets ([a50fff9](https://github.com/whylegit/KLTV-Patches/commit/a50fff95f6180933961c8925e78923533e2c44c8))
+
 ## [1.0.1](https://github.com/whylegit/KLTV-Patches/compare/v1.0.0...v1.0.1) (2026-12-06)
 
 ### 🐛 Bug Fixes
