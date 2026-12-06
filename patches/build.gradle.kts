@@ -15,13 +15,13 @@ group = "app.template"
 patches {
     // TODO: Update this section with your project details.
     about {
-        name = "UserXYZ Patches"
-        description = "Patches for apps I like"
-        source = "git@github.com:UserXYZ/morphe-patches.git"
-        author = "Awesome dev"
-        contact = "na"
-        website = "na"
-        license = "GPLv3"
+        name = "WhyLeGiT's Patches"
+        description = "Patches for the KLTV Weather app."
+        source = "git@github.com:whylegit/KLTV-Patches.git"
+        author = "whylegit"
+        contact = "https://github.com"
+        website = "https://github.com"
+        license = "GNU General Public License v3.0"
     }
 }
 
