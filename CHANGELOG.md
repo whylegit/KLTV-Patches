@@ -1,3 +1,9 @@
+## [1.1.4](https://github.com/whylegit/KLTV-Patches/compare/v1.1.3...v1.1.4) (2026-12-07)
+
+### 🐛 Bug Fixes
+
+* block AdProvider reactivate and refresh methods ([fc86139](https://github.com/whylegit/KLTV-Patches/commit/fc86139db8895d7b0fe4f3fa9b70d79114ee08df))
+
 ## [1.1.3](https://github.com/whylegit/KLTV-Patches/compare/v1.1.2...v1.1.3) (2026-12-06)
 
 ### 🐛 Bug Fixes
