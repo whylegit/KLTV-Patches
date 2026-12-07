@@ -22,21 +22,17 @@ val removeAdsPatch = bytecodePatch(
     compatibleWith(kltvCompatibility)
 
     execute {
-        // 1. Block AdViewController.AdProvider.activate()
-        adProviderActivateFingerprint.method.addInstructions(
-            0,
-            """
-            return-void
-            """
-        )
+        // 1. Block all AdViewController.AdProvider entry points (activate, reactivate, refresh)
+        listOf(
+            adProviderActivateFingerprint,
+            adProviderReactivateFingerprint,
+            adProviderRefreshFingerprint
+        ).forEach { fp ->
+            fp.method.addInstructions(0, "return-void")
+        }
 
         // 2. Exit CardAd.pickAd() immediately
-        cardAdPickAdFingerprint.method.addInstructions(
-            0,
-            """
-            return-void
-            """
-        )
+        cardAdPickAdFingerprint.method.addInstructions(0, "return-void")
 
         // 3. Mark CardAd as never viewable
         cardAdIsViewableFingerprint.method.addInstructions(
@@ -47,7 +43,7 @@ val removeAdsPatch = bytecodePatch(
             """
         )
 
-        // 4. Remove fetchContent() and hide the Taboola view while keeping original return-object
+        // 4. Remove fetchContent() and hide the Taboola view
         val taboolaMethod = taboolaGetUnitFingerprint.method
         val fetchIndex = taboolaMethod.implementation!!.instructions.indexOfFirst { instruction ->
             (instruction as? ReferenceInstruction)

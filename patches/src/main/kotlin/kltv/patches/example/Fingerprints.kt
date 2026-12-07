@@ -14,6 +14,24 @@ internal val adProviderActivateFingerprint = fingerprint {
     }
 }
 
+internal val adProviderReactivateFingerprint = fingerprint {
+    returns("V")
+    parameters()
+    custom { method, classDef ->
+        classDef.type == "Lcom/wsi/android/framework/app/advertising/AdViewController\$AdProvider;" &&
+                method.name == "reactivate"
+    }
+}
+
+internal val adProviderRefreshFingerprint = fingerprint {
+    returns("V")
+    parameters()
+    custom { method, classDef ->
+        classDef.type == "Lcom/wsi/android/framework/app/advertising/AdViewController\$AdProvider;" &&
+                method.name == "refresh"
+    }
+}
+
 internal val cardAdPickAdFingerprint = fingerprint {
     accessFlags(AccessFlags.PRIVATE)
     returns("V")
